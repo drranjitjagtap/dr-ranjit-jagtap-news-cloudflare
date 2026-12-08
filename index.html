@@ -546,8 +546,13 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;backg
       </div>
       <div class="news-feed" id="prCards">
         <!-- EDIT THIS CARD: Replace headline, publisher, date, image and href with your published PR details. Duplicate the article block to add more PRs. -->
-        <article class="news-card">
-          <div class="news-art" aria-hidden="true">
+<div class="pr-fetcher">
+  <input type="url" id="prUrl" placeholder="Paste PR URL here...">
+  <button id="fetchPR" type="button">Fetch PR</button>
+  <p id="prStatus"></p>
+</div>
+
+<div class="news-grid" id="newsGrid"></div>          <div class="news-art" aria-hidden="true">
             <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
               <rect width="600" height="300" fill="#e7eff6"/>
               <rect x="185" y="42" width="230" height="216" rx="16" fill="#fff"/>
