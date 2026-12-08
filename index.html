@@ -397,6 +397,57 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;backg
   }
 }
 
+
+
+/* Press Releases: horizontal full-width cards (desktop) */
+#published-prs #prCards {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 18px !important;
+}
+#published-prs #prCards > .pr-fetcher {
+  display: contents !important;
+}
+#published-prs #prCards .news-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 190px;
+}
+#published-prs #prCards .news-art {
+  flex: 0 0 35% !important;
+  width: 35% !important;
+  min-width: 35% !important;
+  height: auto !important;
+  min-height: 190px;
+}
+#published-prs #prCards .news-art img,
+#published-prs #prCards .news-art svg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+#published-prs #prCards .news-body {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 22px !important;
+}
+@media (max-width: 600px) {
+  #published-prs #prCards .news-card {
+    flex-direction: column !important;
+  }
+  #published-prs #prCards .news-art {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    height: 180px !important;
+    min-height: 180px;
+  }
+}
+
 </style>
   <script type="application/ld+json">
   {
@@ -740,5 +791,46 @@ document.documentElement.classList.add('js');
   links.forEach(l=>{const t=document.querySelector(l.getAttribute('href'));t&&so.observe(t)});
 })();
 </script>
+<script>
+/* Fetch PR metadata into the existing cards without changing the page layout. */
+(() => {
+  const cards = document.querySelectorAll('#prCards .news-card');
+  cards.forEach(async (card) => {
+    const link = card.querySelector('.news-body a[href]');
+    if (!link) return;
+    const sourceUrl = link.href;
+    try {
+      const response = await fetch('/api/fetch-pr?url=' + encodeURIComponent(sourceUrl));
+      if (!response.ok) return;
+      const data = await response.json();
+      const title = card.querySelector('.news-body h3');
+      const description = card.querySelector('.news-body p');
+      const meta = card.querySelector('.news-meta');
+      const art = card.querySelector('.news-art');
+      if (data.title && title) title.textContent = data.title;
+      if (data.description && description) description.textContent = data.description;
+      if (meta) {
+        const parts = [data.publisher || new URL(sourceUrl).hostname];
+        if (data.author) parts.push('By ' + data.author);
+        if (data.publishedAtDisplay) parts.push(data.publishedAtDisplay);
+        meta.textContent = parts.join(' • ');
+      }
+      if (data.image && art) {
+        const img = document.createElement('img');
+        img.src = data.image;
+        img.alt = data.title || 'Press release image';
+        img.loading = 'lazy';
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+        art.replaceChildren(img);
+        art.removeAttribute('aria-hidden');
+      }
+      if (data.canonicalUrl) link.href = data.canonicalUrl;
+    } catch (error) {
+      /* Keep the original card unchanged if metadata cannot be fetched. */
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
