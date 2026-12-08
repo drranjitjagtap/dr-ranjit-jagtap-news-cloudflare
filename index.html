@@ -356,6 +356,47 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;backg
  .cred{margin-top:-52px}.cred-item{padding:6px 14px 6px 66px!important}.cta{padding:30px 24px}section{padding:46px 0}
 }
 @media(prefers-reduced-motion:reduce){.hero-art.photo-art,.hero-ecg path,.ticker-label:before{animation:none!important}.hero-ecg path{stroke-dashoffset:0}.js .reveal{opacity:1;transform:none}}
+    
+/* Full Width Vertical PR Cards */
+
+.news-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 20px !important;
+}
+
+.news-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+.news-art {
+  width: 35% !important;
+  min-width: 35%;
+  height: 220px !important;
+}
+
+.news-body {
+  flex: 1;
+  padding: 22px !important;
+}
+
+@media (max-width: 600px) {
+  .news-card {
+    flex-direction: column !important;
+  }
+
+  .news-art {
+    width: 100% !important;
+    height: 190px !important;
+  }
+}
+
 </style>
   <script type="application/ld+json">
   {
